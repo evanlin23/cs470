@@ -205,7 +205,7 @@ class FinalReportConsistencyTests(unittest.TestCase):
         self.assertIn(f"The {choice['chose_someone']} who chose someone picked a BridgeFinder card {choice['BridgeFinder']['chosen']} times, against {choice['BridgeFinder']['expected_if_random']:.1f} expected from a random pick ($p={choice['BridgeFinder']['p_binomial_two_sided']:.2f}$)", self.source)
         self.assertIn(f"Nine of the {quick['n']} students would contact none", self.source); self.assertEqual(choice['none'], 9)
         sus = long['sus_scores']
-        self.assertIn(f"Their SUS scores were {sus[2]:g}, {sus[1]:g} and {sus[0]:g}, a mean of {la['mean_sus']:.1f} against a target of 80", self.source)
+        self.assertIn(f"Their SUS scores were {sus[2]:g}, {sus[1]:g}, and {sus[0]:g}, a mean of {la['mean_sus']:.1f} against a target of 80", self.source)
         guided = la['self_guided']
         self.assertEqual((guided['task_completed'], guided['route_meaning_correct'], guided['solid_lines_correct'], guided['dashed_lines_correct']), (1, 3, 3, 3))
         overlap = qa['topic_overlap_check']
