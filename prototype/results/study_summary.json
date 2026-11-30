@@ -1,0 +1,463 @@
+{
+  "note": "Aggregates only. Participant answers stay outside the repository.",
+  "one_minute": {
+    "n": 17,
+    "by_build": {
+      "9aad6f9-quick-ae836e3ce146": 11,
+      "1d93477-quick-666ba821fcee": 6
+    },
+    "levels": {
+      "Master's student": 5,
+      "Undergraduate": 11,
+      "PhD student": 1
+    },
+    "areas": {
+      "computing": 9,
+      "nutrition": 1,
+      "public health": 3,
+      "crops and bioenergy": 2,
+      "materials": 2
+    },
+    "knew_anyone": 4,
+    "opened_optional_app": 0,
+    "analysis": {
+      "study_protocol": "quick-v1",
+      "n_participants": 17,
+      "excluded": [],
+      "methods": {
+        "BridgeFinder": {
+          "relevant": 0.5980392156862745,
+          "new": 0.8921568627450981,
+          "relevant_and_new": 0.5098039215686274
+        },
+        "Triadic Closure": {
+          "relevant": 0.5294117647058824,
+          "new": 0.8823529411764706,
+          "relevant_and_new": 0.4117647058823529
+        },
+        "Topic-Only": {
+          "relevant": 0.5294117647058824,
+          "new": 0.8823529411764706,
+          "relevant_and_new": 0.46078431372549017
+        }
+      },
+      "comparisons": {
+        "BridgeFinder vs Triadic Closure: relevant": {
+          "mean_difference": 0.06862745098039215,
+          "n": 17,
+          "p_wilcoxon": 0.5500973172303969,
+          "ci95": [
+            -0.13920640188443678,
+            0.27646130384522105
+          ],
+          "primary": false,
+          "p_holm": 1.0
+        },
+        "BridgeFinder vs Triadic Closure: new": {
+          "mean_difference": 0.009803921568627449,
+          "n": 17,
+          "p_wilcoxon": 0.31731050786291415,
+          "ci95": [
+            -0.010979463717855435,
+            0.03058730685511033
+          ],
+          "primary": false,
+          "p_holm": 1.0
+        },
+        "BridgeFinder vs Triadic Closure: relevant_and_new": {
+          "mean_difference": 0.0980392156862745,
+          "n": 17,
+          "p_wilcoxon": 0.40278369424647564,
+          "ci95": [
+            -0.1030608461209104,
+            0.29913927749345937
+          ],
+          "primary": true
+        },
+        "BridgeFinder vs Topic-Only: relevant": {
+          "mean_difference": 0.06862745098039216,
+          "n": 17,
+          "p_wilcoxon": 0.26758390747028626,
+          "ci95": [
+            -0.1301773352118044,
+            0.26743223717258874
+          ],
+          "primary": false,
+          "p_holm": 1.0
+        },
+        "BridgeFinder vs Topic-Only: new": {
+          "mean_difference": 0.009803921568627453,
+          "n": 17,
+          "p_wilcoxon": 0.8539232992870668,
+          "ci95": [
+            -0.0928058216782048,
+            0.11241366481545971
+          ],
+          "primary": false,
+          "p_holm": 1.0
+        },
+        "BridgeFinder vs Topic-Only: relevant_and_new": {
+          "mean_difference": 0.049019607843137254,
+          "n": 17,
+          "p_wilcoxon": 0.34994785762866987,
+          "ci95": [
+            -0.05922372657098925,
+            0.15726294225726375
+          ],
+          "primary": false,
+          "p_holm": 1.0
+        }
+      },
+      "contact_choice": {
+        "none": 9,
+        "chose_someone": 8,
+        "BridgeFinder": {
+          "chosen": 4,
+          "expected_if_random": 3.0,
+          "p_binomial_two_sided": 0.4836747646331787
+        },
+        "Triadic Closure": {
+          "chosen": 2,
+          "expected_if_random": 2.67,
+          "p_binomial_two_sided": 1.0
+        },
+        "Topic-Only": {
+          "chosen": 3,
+          "expected_if_random": 3.33,
+          "p_binomial_two_sided": 1.0
+        }
+      },
+      "note_on_choice": "A chosen card that two methods suggested counts for both; expected counts assume a uniformly random pick among the six cards.",
+      "median_seconds": 63,
+      "optional_app": {
+        "opened": 0,
+        "task_completed": 0,
+        "opened_card": 0,
+        "opened_draft": 0
+      },
+      "topic_overlap_check": {
+        "note": "Exploratory, pooled over cards. BridgeFinder cards split at their median topic overlap.",
+        "cut": 0.125,
+        "relevant_share_low_overlap": 0.6111111111111112,
+        "n_low": 18,
+        "relevant_share_high_overlap": 0.5,
+        "n_high": 24
+      }
+    },
+    "sensitivity_without_under_20_seconds": {
+      "removed": 1,
+      "analysis": {
+        "study_protocol": "quick-v1",
+        "n_participants": 16,
+        "excluded": [],
+        "methods": {
+          "BridgeFinder": {
+            "relevant": 0.6041666666666666,
+            "new": 0.8854166666666666,
+            "relevant_and_new": 0.5104166666666666
+          },
+          "Triadic Closure": {
+            "relevant": 0.5,
+            "new": 0.875,
+            "relevant_and_new": 0.375
+          },
+          "Topic-Only": {
+            "relevant": 0.53125,
+            "new": 0.875,
+            "relevant_and_new": 0.4583333333333333
+          }
+        },
+        "comparisons": {
+          "BridgeFinder vs Triadic Closure: relevant": {
+            "mean_difference": 0.10416666666666666,
+            "n": 16,
+            "p_wilcoxon": 0.32460611172618203,
+            "ci95": [
+              -0.10316329441383096,
+              0.31149662774716425
+            ],
+            "primary": false,
+            "p_holm": 1.0
+          },
+          "BridgeFinder vs Triadic Closure: new": {
+            "mean_difference": 0.010416666666666664,
+            "n": 16,
+            "p_wilcoxon": 0.31731050786291415,
+            "ci95": [
+              -0.011785932766247665,
+              0.03261926609958099
+            ],
+            "primary": false,
+            "p_holm": 1.0
+          },
+          "BridgeFinder vs Triadic Closure: relevant_and_new": {
+            "mean_difference": 0.13541666666666666,
+            "n": 16,
+            "p_wilcoxon": 0.20534286667006885,
+            "ci95": [
+              -0.06242332037672346,
+              0.33325665371005675
+            ],
+            "primary": true
+          },
+          "BridgeFinder vs Topic-Only: relevant": {
+            "mean_difference": 0.07291666666666667,
+            "n": 16,
+            "p_wilcoxon": 0.26758390747028626,
+            "ci95": [
+              -0.13965703893061016,
+              0.28549037226394347
+            ],
+            "primary": false,
+            "p_holm": 1.0
+          },
+          "BridgeFinder vs Topic-Only: new": {
+            "mean_difference": 0.010416666666666668,
+            "n": 16,
+            "p_wilcoxon": 0.8539232992870668,
+            "ci95": [
+              -0.0994058081792683,
+              0.12023914151260165
+            ],
+            "primary": false,
+            "p_holm": 1.0
+          },
+          "BridgeFinder vs Topic-Only: relevant_and_new": {
+            "mean_difference": 0.052083333333333336,
+            "n": 16,
+            "p_wilcoxon": 0.34994785762866987,
+            "ci95": [
+              -0.06356926617122552,
+              0.16773593283789218
+            ],
+            "primary": false,
+            "p_holm": 1.0
+          }
+        },
+        "contact_choice": {
+          "none": 9,
+          "chose_someone": 7,
+          "BridgeFinder": {
+            "chosen": 3,
+            "expected_if_random": 2.67,
+            "p_binomial_two_sided": 1.0
+          },
+          "Triadic Closure": {
+            "chosen": 2,
+            "expected_if_random": 2.33,
+            "p_binomial_two_sided": 1.0
+          },
+          "Topic-Only": {
+            "chosen": 3,
+            "expected_if_random": 3.0,
+            "p_binomial_two_sided": 1.0
+          }
+        },
+        "note_on_choice": "A chosen card that two methods suggested counts for both; expected counts assume a uniformly random pick among the six cards.",
+        "median_seconds": 64.5,
+        "optional_app": {
+          "opened": 0,
+          "task_completed": 0,
+          "opened_card": 0,
+          "opened_draft": 0
+        },
+        "topic_overlap_check": {
+          "note": "Exploratory, pooled over cards. BridgeFinder cards split at their median topic overlap.",
+          "cut": 0.125,
+          "relevant_share_low_overlap": 0.6111111111111112,
+          "n_low": 18,
+          "relevant_share_high_overlap": 0.5,
+          "n_high": 22
+        }
+      }
+    }
+  },
+  "long": {
+    "n": 3,
+    "by_build": {
+      "1d93477-full-639f4005bda5": 3
+    },
+    "levels": {
+      "Undergraduate": 2,
+      "Master's student": 1
+    },
+    "areas": {
+      "materials": 1,
+      "computing": 2
+    },
+    "sus_scores": [
+      37.5,
+      60.0,
+      100.0
+    ],
+    "analysis": {
+      "study_protocol": "student-interest-v1",
+      "dataset_id": "4c8c79c0042c9262e1a6ad0ccf62bd184fbfa516a1689691c156dd571d5b57a3",
+      "n_participants": 3,
+      "excluded": [],
+      "mean_sus": 65.83333333333333,
+      "methods": {
+        "BridgeFinder": {
+          "relevance": 4.733333333333333,
+          "novelty": 5.866666666666666,
+          "actionability": 3.8666666666666667,
+          "relevant_and_new": 0.4666666666666667
+        },
+        "Triadic Closure": {
+          "relevance": 4.466666666666667,
+          "novelty": 5.8,
+          "actionability": 4.133333333333333,
+          "relevant_and_new": 0.5333333333333333
+        },
+        "Topic-Only": {
+          "relevance": 4.2,
+          "novelty": 5.933333333333334,
+          "actionability": 3.8666666666666667,
+          "relevant_and_new": 0.4
+        }
+      },
+      "comparisons": {
+        "Triadic Closure:relevance": {
+          "mean_difference": 0.2666666666666666,
+          "n": 3,
+          "p_ttest": 0.2697032566597784,
+          "p_wilcoxon": 0.5,
+          "ci95": [
+            -0.49224994005268496,
+            1.0255832733860182
+          ],
+          "primary": false,
+          "significant": false,
+          "p_holm": 1.0
+        },
+        "Triadic Closure:novelty": {
+          "mean_difference": 0.06666666666666672,
+          "n": 3,
+          "p_ttest": 0.8259223440443019,
+          "p_wilcoxon": 1.0,
+          "ci95": [
+            -1.0807073945998555,
+            1.2140407279331888
+          ],
+          "primary": false,
+          "significant": false,
+          "p_holm": 1.0
+        },
+        "Triadic Closure:actionability": {
+          "mean_difference": -0.26666666666666655,
+          "n": 3,
+          "p_ttest": 0.4556689460481828,
+          "p_wilcoxon": 0.75,
+          "ci95": [
+            -1.5169885625418216,
+            0.9836552292084884
+          ],
+          "primary": false,
+          "significant": false,
+          "p_holm": 1.0
+        },
+        "Triadic Closure:relevant_and_new": {
+          "mean_difference": -0.06666666666666665,
+          "n": 3,
+          "p_ttest": 0.4226497308103742,
+          "p_wilcoxon": 1.0,
+          "ci95": [
+            -0.35351018198329737,
+            0.22017684864996406
+          ],
+          "primary": true,
+          "significant": false
+        },
+        "Topic-Only:relevance": {
+          "mean_difference": 0.5333333333333333,
+          "n": 3,
+          "p_ttest": 0.4134115399145868,
+          "p_wilcoxon": 0.5,
+          "ci95": [
+            -1.7069861392043073,
+            2.7736528058709737
+          ],
+          "primary": false,
+          "significant": false,
+          "p_holm": 1.0
+        },
+        "Topic-Only:novelty": {
+          "mean_difference": -0.06666666666666672,
+          "n": 3,
+          "p_ttest": 0.8075499102701245,
+          "p_wilcoxon": 1.0,
+          "ci95": [
+            -1.1008956691751182,
+            0.9675623358417847
+          ],
+          "primary": false,
+          "significant": false,
+          "p_holm": 1.0
+        },
+        "Topic-Only:actionability": {
+          "mean_difference": 2.220446049250313e-16,
+          "n": 3,
+          "p_ttest": 0.9999999999999994,
+          "p_wilcoxon": 1.0,
+          "ci95": [
+            -1.314482121545685,
+            1.3144821215456854
+          ],
+          "primary": false,
+          "significant": false,
+          "p_holm": 1.0
+        },
+        "Topic-Only:relevant_and_new": {
+          "mean_difference": 0.06666666666666667,
+          "n": 3,
+          "p_ttest": 0.4226497308103743,
+          "p_wilcoxon": 1.0,
+          "ci95": [
+            -0.22017684864996417,
+            0.3535101819832975
+          ],
+          "primary": false,
+          "significant": false,
+          "p_holm": 1.0
+        }
+      },
+      "collection_modes": {
+        "self-guided-html-v1": 3
+      },
+      "self_guided": {
+        "n": 3,
+        "task_completed": 1,
+        "opened_draft": 1,
+        "solid_lines_correct": 3,
+        "dashed_lines_correct": 3,
+        "route_meaning_correct": 3,
+        "median_app_seconds": 56
+      },
+      "topic_overlap_check": {
+        "note": "Exploratory. BridgeFinder cards split at their median topic overlap; participant-level means.",
+        "bridgefinder_overlap_cut": 0.125,
+        "within_participant_spearman_overlap_vs_relevance": {
+          "mean": 0.038691274444281575,
+          "n": 3
+        },
+        "bridgefinder_relevance_low_overlap_mean": 5.277777777777778,
+        "bridgefinder_relevance_high_overlap_mean": 4.333333333333333,
+        "high_minus_low": {
+          "mean_difference": -0.9444444444444443,
+          "n": 3,
+          "p_ttest": 0.3597429594184971,
+          "p_wilcoxon": 0.5,
+          "ci95": [
+            -4.391874452805954,
+            2.5029855639170653
+          ]
+        },
+        "bridgefinder_share_relevance_at_least_5": {
+          "low": 0.625,
+          "high": 0.42857142857142855
+        }
+      }
+    }
+  },
+  "card_raters_total": 20
+}

@@ -180,6 +180,42 @@ class FinalReportConsistencyTests(unittest.TestCase):
         high = 1 - min(r['deployed_suggestions_still_cross_community'] for r in seeds)
         self.assertIn(f"between {100*low:.0f}\\% and {100*high:.0f}\\% of them would fall inside", self.source)
 
+    def test_study_numbers_match_summary(self):
+        summary = json.loads((ROOT/'results/study_summary.json').read_text())
+        quick, long = summary['one_minute'], summary['long']
+        qa, la = quick['analysis'], long['analysis']
+        pct = lambda value: f"{100*value:.0f}\\%"
+        bf, tc, to = (qa['methods'][m] for m in ('BridgeFinder', 'Triadic Closure', 'Topic-Only'))
+        self.assertEqual(summary['card_raters_total'], 20)
+        self.assertIn(f"Twenty students rated suggestions, {quick['n']} in the one-minute study and {long['n']} in the long study", self.source)
+        block = self.source.split('\\label{tab:study}')[1].split('\\end{tabular*}')[0]
+        rows = {line.split('&')[0].strip(): [c.strip().rstrip('\\').strip() for c in line.split('&')[1:]] for line in block.splitlines() if '&' in line}
+        self.assertEqual(rows['Relevant'], [pct(bf['relevant']), pct(tc['relevant']), pct(to['relevant'])])
+        self.assertEqual(rows['New to the student'], [pct(bf['new']), pct(tc['new']), pct(to['new'])])
+        self.assertEqual(rows['Relevant and new (primary)'], [pct(bf['relevant_and_new']), pct(tc['relevant_and_new']), pct(to['relevant_and_new'])])
+        choice = qa['contact_choice']
+        self.assertEqual(rows['Contact picks'], [f"{choice[m]['chosen']} ({choice[m]['expected_if_random']:.1f})" for m in ('BridgeFinder', 'Triadic Closure', 'Topic-Only')])
+        for label, key in [('Relevance', 'relevance'), ('Novelty', 'novelty'), ('Willingness to contact', 'actionability')]:
+            self.assertEqual(rows[label], [f"{la['methods'][m][key]:.1f}" for m in ('BridgeFinder', 'Triadic Closure', 'Topic-Only')])
+        primary = qa['comparisons']['BridgeFinder vs Triadic Closure: relevant_and_new']
+        self.assertIn(f"The primary difference of {100*primary['mean_difference']:.1f} percentage points over triadic closure has a 95\\% confidence interval from $-${abs(100*primary['ci95'][0]):.1f} to {100*primary['ci95'][1]:.1f} points and is not significant (paired Wilcoxon $p={primary['p_wilcoxon']:.2f}$)", self.source)
+        self.assertGreater(primary['ci95'][1], 0); self.assertLess(primary['ci95'][0], 0)
+        sens = quick['sensitivity_without_under_20_seconds']['analysis']['comparisons']['BridgeFinder vs Triadic Closure: relevant_and_new']
+        self.assertIn(f"Without them the gap is {100*sens['mean_difference']:.1f} points ($p={sens['p_wilcoxon']:.2f}$)", self.source)
+        self.assertIn(f"The {choice['chose_someone']} who chose someone picked a BridgeFinder card {choice['BridgeFinder']['chosen']} times, against {choice['BridgeFinder']['expected_if_random']:.1f} expected from a random pick ($p={choice['BridgeFinder']['p_binomial_two_sided']:.2f}$)", self.source)
+        self.assertIn(f"Nine of the {quick['n']} students would contact none", self.source); self.assertEqual(choice['none'], 9)
+        sus = long['sus_scores']
+        self.assertIn(f"Their SUS scores were {sus[2]:g}, {sus[1]:g} and {sus[0]:g}, a mean of {la['mean_sus']:.1f} against a target of 80", self.source)
+        guided = la['self_guided']
+        self.assertEqual((guided['task_completed'], guided['route_meaning_correct'], guided['solid_lines_correct'], guided['dashed_lines_correct']), (1, 3, 3, 3))
+        overlap = qa['topic_overlap_check']
+        self.assertIn(f"below the median overlap of {overlap['cut']:.3f} were rated relevant {pct(overlap['relevant_share_low_overlap'])} of the time ({overlap['n_low']} ratings), and those above it {pct(overlap['relevant_share_high_overlap'])} of the time ({overlap['n_high']} ratings)", self.source)
+        long_overlap = la['topic_overlap_check']
+        self.assertIn(f"low-overlap cards averaged {long_overlap['bridgefinder_relevance_low_overlap_mean']:.1f} in relevance against {long_overlap['bridgefinder_relevance_high_overlap_mean']:.1f}", self.source)
+        self.assertIn(f"({pct(bf['relevant_and_new'])} against {pct(tc['relevant_and_new'])})", self.source)
+        text = json.dumps(summary)
+        self.assertNotIn('participant_id', text)
+
 
 if __name__ == '__main__':
     unittest.main()

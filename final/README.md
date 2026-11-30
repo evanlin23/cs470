@@ -17,11 +17,12 @@ The folder is self-contained (`main.tex`, `references.bib`, `figures/`). `bridge
 
 ## Before submitting
 
-1. Fill in every red **PENDING** marker. Run `grep -n pending latex/main.tex` to list them. Almost all of them wait on the student study.
-   - Collect the pasted answers and run `python prototype/study/import_answers.py replies/*.txt --out /private/folder`.
-   - For the one-minute study, run `python prototype/study/analyze_quick.py --responses /private/folder/quick_sessions.json --card-features prototype/study/card_features.json --out /private/folder/quick-analysis.json`.
-   - For moderated or full sessions, run `python prototype/study/analyze_study.py --responses /private/folder/sessions.json --card-features prototype/study/card_features.json --out /private/folder/study-analysis.json`.
-   - Never commit participant answers.
+1. Every number in the paper is final. The study section is checked against `prototype/results/study_summary.json`, which holds aggregates only. To regenerate it from the private answers, run:
+   ```bash
+   python prototype/study/import_answers.py replies/*.txt --out /private/folder
+   python prototype/study/summarize_study.py --quick /private/folder/quick_sessions.json --full /private/folder/sessions.json
+   ```
+   Never commit participant answers.
 2. Check the AI Use and Contributions sections. They are your own statements.
 3. Run the tests from the repository root:
    ```bash
@@ -38,6 +39,7 @@ The folder is self-contained (`main.tex`, `references.bib`, `figures/`). `bridge
 | Historical results table, Section 6.1 | `results/final_analysis.json` → `ranking` | `final_analysis.py --part ranking` |
 | Validation figure, Section 6.2 | `results/final_analysis.json` → `validation` | `final_analysis.py --part validate` |
 | Worked-example table, Section 6.1 | `results/final_example.json` | `final_example.py` |
+| Student study table and Section 6.3 | `results/study_summary.json` | `study/summarize_study.py` |
 
 Every result file has a manifest with hashes of the dataset and the code that produced it. `final_analysis.py` never changes the deployed model, app or study cards. Running all its parts takes about 20 minutes on four cores.
 
