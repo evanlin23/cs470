@@ -19,7 +19,7 @@
   </header>
   <nav class="steps wrap" aria-label="Steps">
     <ol>
-      <li><button class="step" data-screen="researchers" aria-current="step"><span class="step-number">1</span>Choose a professor</button></li>
+      <li><button class="step" data-screen="researchers" aria-current="step"><span class="step-number">1</span>Pick a professor you know</button></li>
       <li><button class="step" data-screen="map" disabled><span class="step-number">2</span>See who they connect to</button></li>
       <li><button class="step" data-screen="recommendations" disabled><span class="step-number">3</span>Reach out</button></li>
     </ol>
@@ -29,8 +29,8 @@
     <button id="retryLoad" hidden>Try again</button>
 
     <section id="screenSeeds" class="screen" aria-labelledby="chooseHeading" hidden>
-      <h1 id="chooseHeading">Start with a professor whose work you like</h1>
-      <p class="lede">Pick someone whose class or research caught your interest. BridgeFinder then suggests researchers in other groups at UIUC who work on related topics.</p>
+      <h1 id="chooseHeading">Start with a professor you already know</h1>
+      <p class="lede">Pick an instructor or researcher you know, such as someone whose class you took. BridgeFinder then finds researchers outside their circle who work on related topics, and shows who could introduce you.</p>
       <div class="search-row">
         <div class="field grow"><label for="seedSearchInput">Search by name or topic</label><input id="seedSearchInput" type="search" autocomplete="off" placeholder="For example: genomics, sensors, Gupta"></div>
         <div class="field"><label for="topicFilter">Area</label><select id="topicFilter"><option value="all">All areas</option></select></div>
