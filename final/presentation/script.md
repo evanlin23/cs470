@@ -3,7 +3,7 @@
 Slides: https://claude.ai/artifact/FyW9683uYNGWAU21cnU3D1 (12 slides, Illinois template)
 App for the demo: https://evanlin23.github.io/cs470/app/
 
-The video runs about 9.5 minutes. **Evan** covers the problem, the network analysis, the demo and the historical test. **Eric** covers user testing and the student study.
+The video runs about 9.5 minutes, split about evenly. **Eric** covers the problem, related work, step 3 of the demo, user testing and the student study. **Evan** covers the course concept, the network analysis, steps 1 and 2 of the demo, and the historical test.
 
 How to read this script:
 - **EVAN:** and **ERIC:** mark who speaks.
@@ -17,7 +17,7 @@ How to read this script:
 
 1. **Slides:** open the deck, press Present, and stay on slide 1.
 2. **App:** in a second browser window, open https://evanlin23.github.io/cs470/app/ and leave it on step 1 with the search box empty. Zoom the browser to about 125% (Ctrl/Cmd and +) so the text is readable in the video. Close every other tab.
-3. **Recording:** record the whole screen (or both windows), so switching between the deck and the app is a single Alt-Tab / Cmd-Tab. Evan controls the mouse for the whole video.
+3. **Recording:** record the whole screen (or both windows), so switching between the deck and the app is a single Alt-Tab / Cmd-Tab. Evan controls the mouse and clicks through the slides for the whole video, including while Eric is talking.
 4. **Practice the demo once.** Then refresh the app page so it starts clean on step 1.
 5. Both speakers check their mic levels in a short test recording.
 
@@ -25,13 +25,13 @@ How to read this script:
 
 ## Slide 1: Title (0:00–0:20)
 
-**EVAN:** Hi, I'm Evan Lin, and this is Eric Liu. Our project is BridgeFinder. It helps UIUC students find researchers outside the circle of people they already know, and it shows who could introduce them.
+**ERIC:** Hi, I'm Eric Liu, and this is Evan Lin. Our project is BridgeFinder. It helps UIUC students find researchers outside the circle of people they already know, and it shows who could introduce them.
 
 `▶ NEXT SLIDE (2: The problem)`
 
 ## Slide 2: The problem (0:20–1:15)
 
-**EVAN:** Say you're a computer science student who's curious about crop science or public health. You probably know a professor or two in your own department. But UIUC has 2,574 professors across 110 departments, so you can't just browse. And searching for papers doesn't tell you who you could actually talk to.
+**ERIC:** Say you're a computer science student who's curious about crop science or public health. You probably know a professor or two in your own department. But UIUC has 2,574 professors across 110 departments, so you can't just browse. And searching for papers doesn't tell you who you could actually talk to.
 
 So our users are undergrads and early grad students who want research experience but don't have many contacts outside their classes. Students who do research come out with clearer career plans, and work that combines distant fields is more likely to have a big impact. But the students who'd gain the most from a mentor in another field are the least likely to find one.
 
@@ -39,7 +39,7 @@ So our users are undergrads and early grad students who want research experience
 
 ## Slide 3: What exists already (1:15–2:10)
 
-**EVAN:** Some tools cover parts of this. Illinois Experts and Google Scholar are great once you have a name, but they don't show how researchers are connected. ReferralWeb, from the late nineties, showed chains of people who could introduce you, which is the idea we borrow the most. But it needed you to already be in the network, and most students aren't. Connected Papers maps papers instead of people. And LinkedIn suggests people who share your connections.
+**ERIC:** Some tools cover parts of this. Illinois Experts and Google Scholar are great once you have a name, but they don't show how researchers are connected. ReferralWeb, from the late nineties, showed chains of people who could introduce you, which is the idea we borrow the most. But it needed you to already be in the network, and most students aren't. Connected Papers maps papers instead of people. And LinkedIn suggests people who share your connections.
 
 *[Point at the blue BridgeFinder box at the bottom.]*
 
@@ -49,7 +49,7 @@ BridgeFinder is different in two ways. It starts from a professor you already kn
 
 ## Slide 4: Course concept: brokerage (2:10–2:55)
 
-**EVAN:** That second point is the course concept the app rests on, which is brokerage. In class we saw that people who sit between groups, across structural holes, see ideas that neither group shares. A university is full of these holes. Two labs in different departments can work on related problems for years and never write a paper together.
+**EVAN:** The course concept the app rests on is brokerage. In class we saw that people who sit between groups, across structural holes, see ideas that neither group shares. A university is full of these holes. Two labs in different departments can work on related problems for years and never write a paper together.
 
 *[Point at the left diagram.]*
 
@@ -115,23 +115,23 @@ This is brokerage on the screen. Every orange person is in a different community
 
 *[Click **Marc Snir**. His page opens.]*
 
-**EVAN:** Step three. The page starts with why he was suggested. He shares data storage and databases with Gupta, and here are two of his papers, so I can decide for myself if he's relevant. We put this first because the route bonus is most of the score, so students need to be able to check the topic match.
+**ERIC:** Step three. The page starts with why he was suggested. He shares data storage and databases with Gupta, and here are two of his papers, so you can decide for yourself if he's relevant. We put this first because the route bonus is most of the score, so students need to be able to check the topic match.
 
 *[Scroll down slowly to **"Who could introduce you"**.]*
 
-**EVAN:** Below that is the introduction route, as a chain. Each pair in the chain wrote at least one paper together, and the page tells you that doesn't mean they know each other well. The tip says the easiest first step is just to ask Gupta.
+**ERIC:** Below that is the introduction route, as a chain. Each pair in the chain wrote at least one paper together, and the page tells you that doesn't mean they know each other well. The tip says the easiest first step is just to ask Gupta.
 
 *[Scroll to **"Reach out"**. Click **"Draft a note to Indranil Gupta"**. A draft opens.]*
 
-**EVAN:** I can draft a note asking Gupta for an introduction.
+**ERIC:** You can draft a note asking Gupta for an introduction.
 
 *[Click **Close**. Click **"Draft an email to Marc Snir"**.]*
 
-**EVAN:** Or, since two testers said a cold email felt easier, I can draft an email straight to Snir that mentions his paper. Nothing gets sent automatically. I just edit it and copy it.
+**ERIC:** Or, since two of my testers said a cold email felt easier, you can draft an email straight to Snir that mentions his paper. Nothing gets sent automatically. You just edit it and copy it.
 
 *[Click **Close**. Scroll to the bottom and click **"How this suggestion was ranked"**.]*
 
-**EVAN:** And the exact numbers are tucked behind this link, like his five three-step routes.
+**ERIC:** And the exact numbers are tucked behind this link, like his five three-step routes.
 
 `SWITCH TO SLIDES` (still on slide 7)
 
@@ -139,7 +139,7 @@ This is brokerage on the screen. Every orange person is in a different community
 
 ## Slide 8: Four rounds of feedback (7:05–8:15)
 
-**ERIC:** I'm Eric, and I ran the user testing. We tested in four rounds.
+**ERIC:** I ran our user testing, and we tested in four rounds.
 
 In round one, four students used the app and told us where they got stuck. They didn't know to pick a researcher first, the map had too many nodes, and some labels were wrong. So we added instructions, cut the map down to the routes, and fixed the labels. In round two, six more students found it clear.
 
@@ -147,7 +147,7 @@ Round three was a one-minute study on phones. Eleven students rated suggestions,
 
 In round four, three students used the app on their own while the page logged their clicks. One gave it a perfect usability score. The other two found it cluttered, and said a cold email felt easier than an introduction. They also kept clicking people on the map, which didn't open anything back then.
 
-That led to the redesign Evan just showed, with locked steps, clickable people on the map, shorter topics, and a direct email option. We ran out of time to test the redesign itself, so we don't know yet if it fixes those problems.
+That led to the redesign we just showed, with locked steps, clickable people on the map, shorter topics, and a direct email option. We ran out of time to test the redesign itself, so we don't know yet if it fixes those problems.
 
 `▶ NEXT SLIDE (9: Does it predict new collaborations?)`
 
