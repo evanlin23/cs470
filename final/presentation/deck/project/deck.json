@@ -1,0 +1,18 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-11-30T21:10:00Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "BridgeFinder Final Presentation",
+  "cover": "cover",
+  "order": ["cover", "problem", "related", "concept", "groups", "score", "demo", "feedback", "history", "study", "learned", "thanks"],
+  "sections": {
+    "s1": {"description": "The problem, the users, and what exists already", "start": "cover"},
+    "s2": {"description": "Course concept and network analysis: brokerage, Louvain, and the score", "start": "concept"},
+    "s3": {"description": "Live demo of the app", "start": "demo"},
+    "s4": {"description": "User feedback and results, including what did not work", "start": "feedback"},
+    "s5": {"description": "What we learned and next steps", "start": "learned"}
+  },
+  "faces": {},
+  "designSystems": []
+}

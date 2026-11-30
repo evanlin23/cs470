@@ -1,5 +1,7 @@
 # BridgeFinder final video script
 
+Slides: https://claude.ai/artifact/FyW9683uYNGWAU21cnU3D1 (Illinois template, speaker notes on every slide). The slide sources are in `deck/`.
+
 Ten minutes, two speakers. Evan covers the problem, the network analysis, the demo and the historical test. Eric covers the user testing and the student study. Times are targets. The spoken parts add up to about 1,300 words, about nine minutes at a relaxed pace, which leaves room to pause during the demo.
 
 Record the demo live from the app at https://evanlin23.github.io/cs470/app/ (live now) (or run `python3 -m http.server` in `prototype/web` and open http://localhost:8000). Before recording, zoom the browser to about 125% so the text reads at video resolution. Close other tabs.
@@ -112,9 +114,9 @@ Triadic closure still predicts more than twice as many new collaborations. But w
 
 ## 10. What students thought (Eric, 8:55–9:35)
 
-In the study, 20 students rated suggestions without knowing which method made them. 51 percent of BridgeFinder's suggestions were both relevant and new to them, compared with 41 percent for triadic closure. That's the right direction, but it isn't significant.
+In the one-minute study, 17 students rated suggestions without knowing which method made them. 51 percent of BridgeFinder's suggestions were both relevant and new to them, compared with 41 percent for triadic closure. That's the right direction, but it isn't significant.
 
-Our midterm grader asked if suggestions with little topic overlap still feel relevant. They did, at least as often as the others. But 9 of the 17 one-minute students wouldn't contact anyone, and the long-study usability score averaged 66, below our target of 80.
+Our midterm grader asked if suggestions with little topic overlap still feel relevant. They did, at least as often as the others. But 9 of the 17 wouldn't contact anyone, and the long-study usability score averaged 66, below our target of 80.
 
 ## 11. What we learned (Eric, 9:35–10:00)
 

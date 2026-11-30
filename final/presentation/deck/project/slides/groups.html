@@ -1,0 +1,25 @@
+<section id="groups">
+<h2>Finding the groups</h2>
+<div class="steps in">
+<div class="card"><p class="h" style="font-size:36px">102,947 works</p><p class="sm" style="font-size:28px">every UIUC work in OpenAlex, 2015–2024</p></div>
+<x-shape kind="arrow-right" class="sarrow"></x-shape>
+<div class="card"><p class="h" style="font-size:36px">49,651 papers</p><p class="sm" style="font-size:28px">with two or more UIUC authors</p></div>
+<x-shape kind="arrow-right" class="sarrow"></x-shape>
+<div class="card"><p class="h" style="font-size:36px">Co-author graph</p><p class="sm" style="font-size:28px">2015–2019, later years held out</p></div>
+<x-shape kind="arrow-right" class="sarrow"></x-shape>
+<div class="card lo"><p class="h" style="font-size:36px">842 groups</p><p class="sm" style="font-size:28px">found by Louvain</p></div>
+</div>
+<table class="t in2" style="font-size:30px">
+<tr><th style="width:34%">Method</th><th style="width:22%">Modularity</th><th style="width:44%">Time on the full graph</th></tr>
+<tr class="hl"><td>Louvain (what we use)</td><td>0.884</td><td>2 seconds</td></tr>
+<tr><td>Greedy modularity</td><td>0.875</td><td>41 seconds</td></tr>
+<tr><td>Girvan–Newman (from class)</td><td>lower on every test</td><td>months (19 s for 200 authors)</td></tr>
+</table>
+<div class="ftab"></div>
+<div class="ftab2"></div>
+<div class="ftab3"></div>
+<img class="blocki" src="/_blob/e0441de1de3f5a6efeda12553e86366e" alt="Block I">
+<p class="ftr">CS 470</p>
+<div class="pn"></div>
+<aside>EVAN (2:55 to 3:40): We downloaded all 102,947 UIUC works in OpenAlex from 2015 to 2024 and built a co-authorship graph. We split the graph into communities with Louvain. In class we covered Girvan–Newman, so we tested both. Louvain found the best partition we tried, with a modularity of 0.88, in about two seconds. Girvan–Newman recomputes betweenness after every edge it removes, so it couldn’t run on the full graph at all. On a group of just 200 authors it already took 19 seconds, and the whole graph would take months.</aside>
+</section>
