@@ -25,11 +25,7 @@ How to read this script:
 
 ## Slide 1: Title (0:00–0:20)
 
-**EVAN:** Hi, I'm Evan Lin.
-
-**ERIC:** And I'm Eric Liu.
-
-**EVAN:** Our project is BridgeFinder. It helps UIUC students find researchers outside the circle of people they already know, and it shows who could introduce them.
+**EVAN:** Hi, I'm Evan Lin, and this is Eric Liu. Our project is BridgeFinder. It helps UIUC students find researchers outside the circle of people they already know, and it shows who could introduce them.
 
 `▶ NEXT SLIDE (2: The problem)`
 
@@ -85,8 +81,6 @@ We rank those people with two parts. The first is topic overlap. The second is a
 
 ## Slide 7: Demo (4:20–7:05)
 
-**EVAN:** Let me show you how this works in the app. There are three steps.
-
 `SWITCH TO APP` (it should be on step 1, "Start with a professor you already know")
 
 **EVAN:** Here's the app. It walks you through three steps, and steps two and three stay locked until you pick a professor. That came from testing, where one student clicked ahead and ended up in a nutrition scientist's network.
@@ -137,7 +131,7 @@ This is brokerage on the screen. Every orange person is in a different community
 
 *[Click **Close**. Scroll to the bottom and click **"How this suggestion was ranked"**.]*
 
-**EVAN:** And the exact numbers are tucked behind this link, like his five three-step routes. Eric ran our user testing, so he'll explain where most of these design choices came from.
+**EVAN:** And the exact numbers are tucked behind this link, like his five three-step routes.
 
 `SWITCH TO SLIDES` (still on slide 7)
 
@@ -145,7 +139,7 @@ This is brokerage on the screen. Every orange person is in a different community
 
 ## Slide 8: Four rounds of feedback (7:05–8:15)
 
-**ERIC:** Thanks. We tested in four rounds.
+**ERIC:** I'm Eric, and I ran the user testing. We tested in four rounds.
 
 In round one, four students used the app and told us where they got stuck. They didn't know to pick a researcher first, the map had too many nodes, and some labels were wrong. So we added instructions, cut the map down to the routes, and fixed the labels. In round two, six more students found it clear.
 
@@ -153,7 +147,7 @@ Round three was a one-minute study on phones. Eleven students rated suggestions,
 
 In round four, three students used the app on their own while the page logged their clicks. One gave it a perfect usability score. The other two found it cluttered, and said a cold email felt easier than an introduction. They also kept clicking people on the map, which didn't open anything back then.
 
-That led to the redesign Evan just showed, with locked steps, clickable people on the map, shorter topics, and a direct email option. We ran out of time to test the redesign itself, so we don't know yet if it fixes those problems. Evan, did the ranking actually predict anything?
+That led to the redesign Evan just showed, with locked steps, clickable people on the map, shorter topics, and a direct email option. We ran out of time to test the redesign itself, so we don't know yet if it fixes those problems.
 
 `▶ NEXT SLIDE (9: Does it predict new collaborations?)`
 
@@ -167,7 +161,7 @@ Among methods that rank the same distant people, ours did best, at 62 times rand
 
 *[Point at the "Triadic closure" box.]*
 
-Triadic closure still predicts more than twice as many new collaborations. But when we ran our score on its nearby candidates, it almost matched. So the gap comes from looking far away. That's a trade we chose, since students can already find the nearby people. Eric, what did students think?
+Triadic closure still predicts more than twice as many new collaborations. But when we ran our score on its nearby candidates, it almost matched. So the gap comes from looking far away. That's a trade we chose, since students can already find the nearby people.
 
 `▶ NEXT SLIDE (10: What students thought)`
 
@@ -188,8 +182,6 @@ Our midterm grader asked if suggestions with little topic overlap still feel rel
 ## Slide 12: Thank you (9:55–10:00)
 
 **ERIC:** Thanks for watching.
-
-**EVAN:** Thanks!
 
 *[Hold on this slide for two seconds, then stop recording.]*
 
