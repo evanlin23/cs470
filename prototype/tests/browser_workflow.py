@@ -49,7 +49,7 @@ class BrowserTests(unittest.TestCase):
         finally:self.context.close()
 
     def web(self):
-        self.page.goto(self.base+'/web/');expect(self.page.locator('.seed-card')).to_have_count(50)
+        self.page.goto(self.base+'/web/');expect(self.page.locator('.person-row')).to_have_count(50)
 
     def study(self):
         self.page.goto(self.base+'/study/');expect(self.page.locator('#startStudy')).to_be_enabled()
@@ -57,6 +57,7 @@ class BrowserTests(unittest.TestCase):
 
     def choose_first(self):
         self.web();self.page.locator('.select-seed-btn').first.click();expect(self.page.locator('#screenMap')).to_be_visible()
+        expect(self.page.locator('.map-node').first).to_be_attached()
 
     def no_overflow(self):
         self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'),self.page.evaluate('innerWidth'))
@@ -86,76 +87,92 @@ class BrowserTests(unittest.TestCase):
         self.web()
         for seed in self.bundle['seeds']:
             self.page.locator('#seedSearchInput').fill(seed['name'])
-            self.assertIn(seed['name'],self.page.locator('#seedGrid').inner_text())
+            self.assertIn(seed['name'],self.page.locator('#seedList').inner_text())
         self.page.locator('#seedSearchInput').fill('no-such-researcher-123')
-        expect(self.page.locator('.seed-card')).to_have_count(0);expect(self.page.locator('#emptySearch')).to_be_visible()
-        self.page.locator('#clearFilters').click();expect(self.page.locator('.seed-card')).to_have_count(50)
-        groups=sorted({str(row['community_id']) for row in self.bundle['seeds']})
-        for group in groups:
-            self.page.locator('#communityFilter').select_option(group)
-            expect(self.page.locator('.seed-card')).to_have_count(sum(str(row['community_id'])==group for row in self.bundle['seeds']))
-        self.page.locator('#clearFilters').click()
+        expect(self.page.locator('.person-row')).to_have_count(0);expect(self.page.locator('#emptySearch')).to_be_visible()
+        self.page.get_by_role('button',name='Clear the search').click();expect(self.page.locator('.person-row')).to_have_count(50)
         for area in sorted({row['topic_group'] for row in self.bundle['seeds']}):
             self.page.locator('#topicFilter').select_option(area)
-            expect(self.page.locator('.seed-card')).to_have_count(sum(row['topic_group']==area for row in self.bundle['seeds']))
+            expect(self.page.locator('.person-row')).to_have_count(sum(row['topic_group']==area for row in self.bundle['seeds']))
+
+    def test_no_researcher_is_shown_until_one_is_chosen(self):
+        # Round 4: the Network step used to open the first researcher in the list without asking.
+        self.web()
+        expect(self.page.locator('.step[data-screen=map]')).to_be_disabled()
+        expect(self.page.locator('.step[data-screen=recommendations]')).to_be_disabled()
+        for url in ['/web/#map','/web/#recommendations','/web/?seed=not-a-researcher#map']:
+            self.page.goto(self.base+url);expect(self.page.locator('#screenSeeds')).to_be_visible()
+            expect(self.page.locator('#screenMap')).to_be_hidden()
 
     def test_all_fifty_starting_researchers_render_matching_maps_and_cards(self):
         self.web()
         for seed in self.bundle['seeds']:
-            self.page.get_by_role('button',name=f"Explore {seed['name']}",exact=True).click()
-            expect(self.page.locator('#sidebarSeedName')).to_have_text(seed['name'])
+            self.page.get_by_role('button',name=f"Choose {seed['name']}",exact=True).click()
+            expect(self.page.locator('#mapHeading')).to_contain_text(seed['name'])
             expected=self.bundle['recommendations'][seed['id']]
-            expect(self.page.locator('.mini-rec')).to_have_count(len(expected))
+            expect(self.page.locator('.suggestion')).to_have_count(len(expected))
             expect(self.page.locator('line[data-kind="structural_hole"]')).to_have_count(len(expected))
-            self.assertTrue(self.page.locator('#topoMapSvg circle').evaluate_all('(nodes)=>nodes.every(n=>{const b=n.getBoundingClientRect();return Number.isFinite(b.x)&&Number.isFinite(b.y)&&b.width>0})'))
-            self.page.locator('#mapAllCards').click()
-            self.assertEqual(self.page.locator('.rec-name').all_text_contents(),[row['name'] for row in expected])
+            expect(self.page.locator('.map-node.suggested')).to_have_count(len(expected))
+            self.assertTrue(self.page.locator('#topoMapSvg circle.dot').evaluate_all('(nodes)=>nodes.every(n=>{const b=n.getBoundingClientRect();return Number.isFinite(b.x)&&Number.isFinite(b.y)&&b.width>0})'))
+            self.assertEqual(self.page.locator('.suggestion .person-name').all_text_contents(),[row['name'] for row in expected])
             self.page.locator('#changeSeed').click()
 
     def test_actual_map_click_keyboard_zoom_and_fit(self):
         self.choose_first()
-        line=self.page.locator('line[data-kind="structural_hole"]').first
-        label=line.get_attribute('aria-label');line.click()
-        expect(self.page.locator('.rec-card')).to_have_count(1)
-        self.assertEqual('Inspect '+self.page.locator('.rec-name').inner_text(),label)
-        # Round 3: the way back sits right above the opened card.
-        back=self.page.locator('.back-to-all');expect(back).to_have_count(1);back.click()
-        expect(self.page.locator('.rec-card')).to_have_count(10);expect(self.page.locator('.back-to-all')).to_have_count(0)
-        self.page.locator('[data-screen=map]').click();self.page.locator('line[data-kind="structural_hole"]').first.click()
-        self.page.locator('#showAllCards').click();expect(self.page.locator('.rec-card')).to_have_count(10)
-        self.page.locator('[data-screen=map]').click()
+        # Round 4: clicking a person on the map opens them.
+        person=self.page.locator('.map-node.suggested').first;name=person.get_attribute('data-name');person.locator('.map-label').click()
+        expect(self.page.locator('#personCard h1')).to_have_text(name)
+        self.page.locator('#backToAll').click();expect(self.page.locator('#screenMap')).to_be_visible()
+        line=self.page.locator('line[data-kind="structural_hole"]').last;line.dispatch_event('click')
+        expect(self.page.locator('#screenRecs')).to_be_visible();self.page.locator('#backToAll').click()
+        introducer=self.page.locator('.map-node.introducer').first;introducer.locator('.map-label').click()
+        expect(self.page.locator('#mapHint')).to_contain_text('co-author on the way to');expect(self.page.locator('#screenMap')).to_be_visible()
+        self.page.locator('.suggestion').nth(1).hover();expect(self.page.locator('#topoMapSvg')).to_have_class('focused')
+        self.page.mouse.move(2,2)
         original=self.page.locator('#topoMapSvg > g').get_attribute('transform')
         self.page.locator('#zoomIn').click();self.assertNotEqual(self.page.locator('#topoMapSvg > g').get_attribute('transform'),original)
         self.page.locator('#resetZoom').click();self.assertEqual(self.page.locator('#topoMapSvg > g').get_attribute('transform'),original)
-        line=self.page.locator('line[data-kind="structural_hole"]').last;label=line.get_attribute('aria-label');line.focus();self.page.keyboard.press('Enter')
-        self.assertEqual('Inspect '+self.page.locator('.rec-name').inner_text(),label)
+        node=self.page.locator('.map-node.suggested').last;name=node.get_attribute('data-name');node.focus();self.page.keyboard.press('Enter')
+        expect(self.page.locator('#personCard h1')).to_have_text(name)
 
     def test_browser_back_forward_reload_and_shareable_selection(self):
         self.choose_first();seed=self.bundle['seeds'][0]
-        self.page.locator('.mini-rec').nth(2).click();name=self.page.locator('.rec-name').inner_text();url=self.page.url
-        self.page.reload();expect(self.page.locator('.rec-name')).to_have_text(name)
+        self.page.locator('.suggestion').nth(2).click();name=self.page.locator('#personCard h1').inner_text();url=self.page.url
+        self.page.reload();expect(self.page.locator('#personCard h1')).to_have_text(name)
         self.page.go_back();expect(self.page.locator('#screenMap')).to_be_visible()
-        self.page.go_forward();expect(self.page.locator('.rec-name')).to_have_text(name)
-        other=self.context.new_page();other.goto(url);expect(other.locator('.rec-name')).to_have_text(name)
-        expect(other.locator('#recsSeedHeaderName')).to_have_text(seed['name']);other.close()
+        self.page.go_forward();expect(self.page.locator('#personCard h1')).to_have_text(name)
+        other=self.context.new_page();other.goto(url);expect(other.locator('#personCard h1')).to_have_text(name)
+        expect(other.locator('#backToAll')).to_contain_text(seed['name']);other.close()
 
+    def test_previous_and_next_person(self):
+        self.choose_first();expected=self.bundle['recommendations'][self.bundle['seeds'][0]['id']]
+        self.page.locator('.suggestion').first.click();expect(self.page.locator('#prevPerson')).to_be_hidden()
+        self.page.locator('#nextPerson').click();expect(self.page.locator('#personCard h1')).to_have_text(expected[1]['name'])
+        self.page.locator('#prevPerson').click();expect(self.page.locator('#personCard h1')).to_have_text(expected[0]['name'])
 
     def test_copy_success_uses_edited_text(self):
-        self.choose_first();self.page.locator('.mini-rec').first.click();self.page.locator('.outreach-button').click()
+        self.choose_first();self.page.locator('.suggestion').first.click()
+        seed=self.bundle['seeds'][0]['name'];person=self.page.locator('#personCard h1').inner_text()
+        # Round 4: two drafts, a note to the professor you know or a direct email.
+        self.page.get_by_role('button',name=f'Draft a note to {seed}').click()
+        self.assertIn(f"Dear Professor {seed.split()[-1]}",self.page.locator('#modalEmailText').input_value())
+        self.page.locator('#closeDraft').click()
+        self.page.get_by_role('button',name=f'Draft an email to {person}').click()
+        self.assertIn(f"Dear Dr. {person.split()[-1]}",self.page.locator('#modalEmailText').input_value())
         self.page.locator('#modalEmailText').fill('Edited text')
         with self.page.expect_download() as event:self.page.locator('#downloadDraft').click()
-        self.assertEqual(event.value.suggested_filename,'bridgefinder-outreach.txt')
+        self.assertEqual(event.value.suggested_filename,'bridgefinder-draft.txt')
         self.assertEqual(Path(event.value.path()).read_text(),'Edited text')
         self.page.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copiedText=text}}})")
-        self.page.locator('#copyDraft').click();expect(self.page.locator('#copyStatus')).to_have_text('Message copied.')
+        self.page.locator('#copyDraft').click();expect(self.page.locator('#copyStatus')).to_have_text('Copied.')
         self.assertEqual(self.page.evaluate('window.copiedText'),'Edited text')
 
     def test_mobile_and_tablet_no_overflow_in_all_views(self):
         for width in [360,390,768]:
             self.page.set_viewport_size({'width':width,'height':844})
             self.choose_first();self.no_overflow()
-            self.page.locator('.mini-rec').first.click();self.no_overflow()
-            self.page.locator('.outreach-button').click();self.no_overflow()
+            self.page.locator('.suggestion').first.click();self.no_overflow()
+            self.page.locator('.outreach-button').first.click();self.no_overflow()
             expect(self.page.locator('#modalEmailText')).to_be_editable();self.page.keyboard.press('Escape')
             self.study();self.no_overflow();self.page.locator('#startStudy').click();self.no_overflow()
             self.page.get_by_role('radio',name='relevance 5',exact=True).check()
@@ -171,7 +188,7 @@ class BrowserTests(unittest.TestCase):
     def test_keyboard_can_choose_researcher_and_rate_card(self):
         self.web();button=self.page.locator('.select-seed-btn').first;button.focus();self.page.keyboard.press('Enter')
         expect(self.page.locator('#screenMap')).to_be_visible()
-        self.page.locator('.mini-rec').first.focus();self.page.keyboard.press('Enter');expect(self.page.locator('.rec-card')).to_have_count(1)
+        self.page.locator('.suggestion').first.focus();self.page.keyboard.press('Enter');expect(self.page.locator('#personCard h1')).to_be_visible()
         self.study();self.page.locator('#startStudy').focus();self.page.keyboard.press('Enter')
         radio=self.page.get_by_role('radio',name='relevance 1',exact=True);radio.focus();self.page.keyboard.press('Space');expect(radio).to_be_checked()
         self.page.keyboard.press('ArrowRight');expect(self.page.get_by_role('radio',name='relevance 2',exact=True)).to_be_checked()
@@ -226,9 +243,9 @@ class BrowserTests(unittest.TestCase):
     def test_capture_final_desktop_and_mobile_views(self):
         self.choose_first()
         if ARTIFACTS:self.page.screenshot(path=str(ARTIFACTS/'desktop-map.png'))
-        self.page.locator('.mini-rec').first.click()
+        self.page.locator('.suggestion').first.click()
         disclosure=self.page.locator('.ranking-details');disclosure.locator('summary').click()
-        expect(disclosure.locator('.metrics-bar')).to_be_visible()
+        expect(disclosure.locator('.metrics')).to_be_visible()
         disclosure.locator('summary').click()
         if ARTIFACTS:self.page.screenshot(path=str(ARTIFACTS/'desktop-card.png'))
         self.page.set_viewport_size({'width':390,'height':844});self.no_overflow()

@@ -24,20 +24,20 @@
     "device_scale_factor": 3
   },
   "map_crop": {
-    "x": 317,
-    "y": 371,
-    "width": 489,
-    "height": 474
+    "x": 174,
+    "y": 322.625,
+    "width": 1092,
+    "height": 640
   },
   "screenshot_sha256": {
-    "01-seeds.png": "4719751aa0e2b04ad3c830891826cb270207c58b113109408c4d5fbc5970ed3a",
-    "02-map.png": "f301033c246052bed5df2a3e040cac69fed0018d5b50f1f825c0f9594298711c",
-    "03-recommendation.png": "f21491d953f50bd23b94c6d35e965e6c43b5a5ac067be979df57e8ad7278c2b7"
+    "01-seeds.png": "2cd3677b9c33b58317cc844f715f2f7e964dd6e85fea09ab70c116a91b93b8dc",
+    "02-map.png": "b9141671c4992dc1f02fbdf945e33150cd6ccc18e6c5f705f809778d75e000f3",
+    "03-recommendation.png": "94bed3a56a358c29902fa35ef72e71c45c215020b2c06880ffa79767c7c127cc"
   },
   "source_sha256": {
     "data.json": "45a3c8b3dcd5d57ad923c984b9125ff6fe38e900f70ec7620d9625867334f63f",
-    "app.js": "1f126259e4385543e1a346c4d86eb9d7811c491757b848259a4af3d6d4350a3a",
-    "index.html": "bf5c92100cfcbe3af42de3d598c1e98d687883921d87b2e2acf18da5e8ef3779",
-    "styles.css": "d38f94ad3ad77fc194d030bfa709b66ae1f9ef5174af240c3145a95f952d6de8"
+    "app.js": "5055f618abf0cf89fe925c4bd8e6e53ecd189779762fd1137f51a1aedba1ac6b",
+    "index.html": "5e5edfe77bd677cbe41099cb1c3a8481fac26494189d3c5616ca81f437820bbb",
+    "styles.css": "ea56989b438eb4873dc362e1774179146cc7aea9b18a97ad69833758218da0a0"
   }
 }

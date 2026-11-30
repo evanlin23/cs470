@@ -3,64 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BridgeFinder · Find a research connection</title>
+  <title>BridgeFinder · Find a research connection at UIUC</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script defer src="vendor/d3.v7.min.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="app-header">
-    <a class="brand" href="#researchers"><span><strong>BridgeFinder</strong><small>UIUC research connections</small></span></a>
-    <nav aria-label="Main navigation">
-      <button class="nav-tab active" data-screen="researchers" aria-current="page">Researchers</button>
-      <button class="nav-tab" data-screen="map" disabled>Network</button>
-      <button class="nav-tab" data-screen="recommendations" disabled>Suggestions</button>
-    </nav>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="#researchers">BridgeFinder</a>
+      <p class="tagline">Find UIUC researchers outside your professor's circle, and see who could introduce you.</p>
+    </div>
   </header>
-  <main id="main" tabindex="-1">
-    <div id="loadState" class="notice" role="status">Loading the research network…</div>
-    <button id="retryLoad" hidden>Try loading again</button>
+  <nav class="steps wrap" aria-label="Steps">
+    <ol>
+      <li><button class="step" data-screen="researchers" aria-current="step"><span class="step-number">1</span>Choose a professor</button></li>
+      <li><button class="step" data-screen="map" disabled><span class="step-number">2</span>See who they connect to</button></li>
+      <li><button class="step" data-screen="recommendations" disabled><span class="step-number">3</span>Reach out</button></li>
+    </ol>
+  </nav>
+  <main id="main" class="wrap" tabindex="-1">
+    <p id="loadState" class="notice" role="status">Loading…</p>
+    <button id="retryLoad" hidden>Try again</button>
+
     <section id="screenSeeds" class="screen" aria-labelledby="chooseHeading" hidden>
-      <div class="section-heading"><div><h1 id="chooseHeading">Start with a researcher</h1><p>Pick a researcher whose work is close to your interests, such as an instructor. Their publications will guide the suggestions you see.</p></div></div>
-      <ol class="start-steps" aria-label="How to find a research connection">
-        <li><strong>Choose a starting researcher.</strong> Search the list below, then select Explore on their card to enter the network.</li>
-        <li><strong>Explore suggestions.</strong> On the map, select a name in the suggestion list or an orange dashed line.</li>
-        <li><strong>Open a researcher card.</strong> This is a profile showing the person's research topics, example papers, and possible introduction route. Review it, then open the outreach draft when you are ready.</li>
-      </ol>
-      <div class="filters">
-        <div><label for="seedSearchInput">Search names or research topics</label><input id="seedSearchInput" type="search" placeholder="Try a name, genomics, or materials"></div>
-        <div><label for="communityFilter">Collaboration group</label><select id="communityFilter"><option value="all">All communities</option></select></div>
-        <div><label for="topicFilter">Research area</label><select id="topicFilter"><option value="all">All research areas</option></select></div>
-        <button id="clearFilters" class="secondary">Clear filters</button>
+      <h1 id="chooseHeading">Start with a professor whose work you like</h1>
+      <p class="lede">Pick someone whose class or research caught your interest. BridgeFinder then suggests researchers in other groups at UIUC who work on related topics.</p>
+      <div class="search-row">
+        <div class="field grow"><label for="seedSearchInput">Search by name or topic</label><input id="seedSearchInput" type="search" autocomplete="off" placeholder="For example: genomics, sensors, Gupta"></div>
+        <div class="field"><label for="topicFilter">Area</label><select id="topicFilter"><option value="all">All areas</option></select></div>
       </div>
-      <p id="seedCount" class="muted" role="status"></p>
-      <div id="seedGrid" class="seed-grid"></div>
-      <div id="emptySearch" class="notice" hidden>No researchers match these filters. Try another name or clear the filters.</div>
-      <p class="data-note">Based on UIUC-affiliated publications from 2015–2019. Numbered communities are detected collaboration groups. Research areas are inferred from topics, not verified departments. Current appointments and availability may have changed.</p>
+      <p id="seedCount" class="count" role="status"></p>
+      <ul id="seedList" class="people"></ul>
+      <p id="emptySearch" class="notice" hidden></p>
+      <p class="fine-print">BridgeFinder currently covers 50 UIUC researchers with many collaborators, based on papers from 2015 to 2019. If your professor is not listed, choose the closest match.</p>
     </section>
+
     <section id="screenMap" class="screen" aria-labelledby="mapHeading" hidden>
-      <div class="section-heading"><div><h1 id="mapHeading">Collaboration network</h1><p id="mapContext"></p></div><button id="mapAllCards">All suggestions</button></div>
-      <div class="map-container">
-        <div class="map-svg-wrap">
-          <svg id="topoMapSvg" role="img" aria-label="Collaboration map. Use the suggestion list for a keyboard-accessible alternative."></svg>
-          <div class="map-controls" aria-label="Map controls"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="resetZoom" aria-label="Fit network to view">Fit</button></div>
-          <div class="map-legend"><span><i class="line solid"></i>Published together</span><span><i class="line dashed"></i>Suggested connection</span><small>Colors distinguish communities. A path does not guarantee an introduction.</small></div>
-          <p id="mapUnavailable" class="notice" hidden>The visual map could not load. The suggestion list and researcher cards are still available.</p>
+      <button id="changeSeed" class="text-button" type="button">← Choose a different professor</button>
+      <h1 id="mapHeading"></h1>
+      <p id="mapLede" class="lede"></p>
+      <div class="overview">
+        <div class="overview-list">
+          <h2 class="section-label">Suggested researchers</h2>
+          <ol id="suggestionList" class="suggestions"></ol>
         </div>
-        <aside class="map-sidebar" aria-label="Suggested researchers"><h2 id="sidebarSeedName"></h2><p id="sidebarSeedDept" class="muted"></p><p>Choose a suggestion to see the research match and possible route.</p><div id="sidebarRecMiniList"></div></aside>
+        <figure class="map-panel">
+          <figcaption>
+            <span class="section-label">How they connect</span>
+            <span class="legend"><span class="key"><i class="swatch known"></i>Your professor</span><span class="key"><i class="swatch link"></i>Possible introducers</span><span class="key"><i class="swatch suggested"></i>Suggested</span></span>
+            <span class="legend"><span class="key"><i class="line solid"></i>Wrote a paper together</span><span class="key"><i class="line dashed"></i>Suggested connection</span></span>
+          </figcaption>
+          <div class="map-frame">
+            <svg id="topoMapSvg" role="img" aria-label="Map of co-authors linking your professor to the suggested researchers. The list beside it has the same people."></svg>
+            <div class="map-controls" aria-label="Map controls"><button id="zoomIn" class="secondary" aria-label="Zoom in">+</button><button id="zoomOut" class="secondary" aria-label="Zoom out">−</button><button id="resetZoom" class="secondary">Fit</button></div>
+          </div>
+          <p id="mapHint" class="fine-print">Click a suggested person on the map or in the list.</p>
+          <p id="mapUnavailable" class="notice" hidden>The map could not load. The list has the same people.</p>
+        </figure>
       </div>
     </section>
-    <section id="screenRecs" class="screen" aria-labelledby="recsHeading" hidden>
-      <div class="section-heading"><div><h1 id="recsHeading">Connections for <span id="recsSeedHeaderName"></span></h1><p id="recsSeedHeaderMeta"></p></div><div class="actions"><button id="showAllCards" class="secondary" hidden>Show all suggestions</button><button id="changeSeed" class="secondary">Choose another researcher</button></div></div>
-      <div id="recCardList" class="rec-card-list"></div>
+
+    <section id="screenRecs" class="screen" aria-labelledby="personHeading" hidden>
+      <button id="backToAll" class="text-button back-to-all" type="button"></button>
+      <article id="personCard" class="person"></article>
+      <div class="pager"><button id="prevPerson" class="secondary" type="button"></button><button id="nextPerson" class="secondary" type="button"></button></div>
     </section>
   </main>
+
   <dialog id="introModal" aria-labelledby="draftHeading">
-    <div class="dialog-header"><h2 id="draftHeading">Draft an outreach message</h2><button id="closeDraft" class="secondary" aria-label="Close outreach draft">Close</button></div>
-    <p>Edit the draft to reflect your actual background and relationship to the starting researcher. Nothing is sent automatically.</p>
-    <label for="modalEmailText">Your message</label><textarea id="modalEmailText" rows="14"></textarea>
-    <div class="actions"><button id="copyDraft">Copy message</button><button id="downloadDraft" class="secondary">Download text</button></div><p id="copyStatus" role="status"></p>
+    <h2 id="draftHeading">Draft</h2>
+    <p id="draftNote" class="fine-print"></p>
+    <label for="modalEmailText">Edit the text, then copy it into your email.</label>
+    <textarea id="modalEmailText" rows="14"></textarea>
+    <div class="dialog-actions"><button id="copyDraft" type="button">Copy text</button><button id="downloadDraft" class="secondary" type="button">Download</button><button id="closeDraft" class="secondary" type="button">Close</button></div>
+    <p id="copyStatus" role="status"></p>
   </dialog>
 </body>
 </html>

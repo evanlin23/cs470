@@ -44,38 +44,33 @@ def main():
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.goto(f'http://127.0.0.1:{server.server_port}/web/')
-            page.wait_for_selector('.seed-card')
-            page.screenshot(path=str(out / '01-seeds.png'))
-            page.locator('.seed-card', has_text=seed['name']).locator('.select-seed-btn').first.click()
+            page.wait_for_selector('.person-row')
+            # Step 1: the top of the page, with the first few researchers.
+            page.screenshot(path=str(out / '01-seeds.png'), clip={'x': 0, 'y': 0, 'width': 1440, 'height': 760})
+            page.locator(f'.select-seed-btn[data-seed-id="{seed["id"]}"]').click()
             page.wait_for_selector('.map-node')
             page.wait_for_timeout(1500)
-            # Crop the actual rendered graph to remove empty margins and the
-            # sidebar. Keep node labels intact without modifying the UI image.
-            graph_box = page.locator('#topoMapSvg > g').bounding_box()
-            wrap_box = page.locator('.map-svg-wrap').bounding_box()
-            left = max(wrap_box['x'], math.floor(graph_box['x'] - 16))
-            top = max(wrap_box['y'], math.floor(graph_box['y'] - 16))
-            right = min(wrap_box['x'] + wrap_box['width'], math.ceil(graph_box['x'] + graph_box['width'] + 16))
-            bottom = min(wrap_box['y'] + wrap_box['height'], math.ceil(graph_box['y'] + graph_box['height'] + 16))
-            map_clip = {'x': left, 'y': top, 'width': right - left, 'height': bottom - top}
+            # Step 2: the list and the map together, as the student sees them.
+            box = page.locator('.overview').bounding_box()
+            map_clip = {'x': box['x'], 'y': box['y'], 'width': box['width'], 'height': min(box['height'], 640)}
             page.screenshot(path=str(out / '02-map.png'), clip=map_clip)
-            # A narrower window wraps the card so its text stays legible in print.
+            # Step 3: a narrower window keeps the person page legible in print.
             page.set_viewport_size({'width': 1100, 'height': 1000})
-            page.locator('.mini-rec').first.click()
-            page.wait_for_selector('.path-flow')
-            assert page.locator('.rec-name').inner_text() == candidate['name']
-            names = page.locator('.path-step-node').all_inner_texts()
-            assert len(names) == len(candidate['path_ids'])
-            assert all(people[node] in text for node, text in zip(candidate['path_ids'], names))
-            # Keep the route, topics and example papers; stop above the ranking details.
-            card = page.locator('.rec-card').first.bounding_box()
-            details = page.locator('.ranking-details').first.bounding_box()
-            page.screenshot(path=str(out / '03-recommendation.png'), clip={
-                'x': card['x'], 'y': card['y'], 'width': card['width'],
-                'height': details['y'] - card['y'] - 8})
-            assert page.locator('.ranking-details').first.get_attribute('open') is None
-            page.locator('.ranking-details summary').first.click()
-            assert page.locator('.metrics-bar').first.is_visible()
+            page.locator('.suggestion').first.click()
+            page.wait_for_selector('#personCard .chain')
+            assert page.locator('#personCard h1').inner_text() == candidate['name']
+            names = page.locator('#personCard .chain .who').all_inner_texts()
+            assert names == [people[node] for node in candidate['path_ids']], names
+            # Keep the heading, the reasons and the introduction route; the drafts follow below.
+            page.evaluate('window.scrollTo(0, 0)')
+            card = page.locator('#personCard').bounding_box()
+            route = page.locator('#personCard .person-section').nth(1).bounding_box()
+            page.screenshot(path=str(out / '03-recommendation.png'), full_page=True, clip={
+                'x': card['x'] - 8, 'y': card['y'] - 4, 'width': card['width'] + 16,
+                'height': route['y'] + route['height'] - card['y'] + 12})
+            assert page.locator('.ranking-details').get_attribute('open') is None
+            page.locator('.ranking-details summary').click()
+            assert page.locator('.ranking-details .metrics').is_visible()
             assert not errors, errors
             browser.close()
     finally:
