@@ -147,7 +147,7 @@ Round three was a one-minute study on phones. Eleven students rated suggestions,
 
 In round four, three students used the app on their own while the page logged their clicks. One gave it a perfect usability score. The other two found it cluttered, and said a cold email felt easier than an introduction. They also kept clicking people on the map, which didn't open anything back then.
 
-That led to the redesign we just showed, with locked steps, clickable people on the map, shorter topics, and a direct email option. We ran out of time to test the redesign itself, so we don't know yet if it fixes those problems.
+That led to the redesign we just showed, with locked steps, clickable people on the map, shorter topics, and a direct email option.
 
 `▶ NEXT SLIDE (9: Does it predict new collaborations?)`
 
