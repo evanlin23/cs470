@@ -14,7 +14,8 @@ Collect the pasted replies in text files and run `python prototype/study/import_
 **Versions.** The live site changes only between feedback rounds, and each answer records its `build_id`, so answers from different versions stay separable.
 - **Round 3:** `gh-pages` commit `074f860`, builds `9aad6f9-quick-ae836e3ce146` and `9aad6f9-full-35a674107be5`.
 - **Round 4, live since 2026-11-19:** `gh-pages` commit `b82bb1f`, builds `1d93477-quick-666ba821fcee` and `1d93477-full-639f4005bda5`. It adds the round-3 fixes. Every answer in the one-minute study can be undone, and the app has a "Back to all suggestions" button above an opened card.
-- Rating questions, cards and sets are identical in both versions, so the one-minute ratings pool across rounds.
+- **Round 5, live since 2026-11-30:** `gh-pages` commit `d029e51`, builds `5655cce-quick-fac5fcb01909` and `5655cce-full-1ed1569842d2`. It brings the round-4 redesign: a guided three-step flow that never shows a researcher the student did not choose, clickable people on the map, role colors instead of numbered communities, shorter topic labels, a person page with the easiest first step, and two drafts.
+- Rating questions, cards and sets are identical in every version, so ratings pool across rounds.
 
 The full and moderated versions use the same cards, rating questions and SUS, so they go into one analysis. The one-minute study has its own analysis, because it asks yes/no questions about six cards.
 

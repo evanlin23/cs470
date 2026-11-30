@@ -45,8 +45,10 @@ def main():
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.goto(f'http://127.0.0.1:{server.server_port}/web/')
             page.wait_for_selector('.person-row')
-            # Step 1: the top of the page, with the first few researchers.
-            page.screenshot(path=str(out / '01-seeds.png'), clip={'x': 0, 'y': 0, 'width': 1440, 'height': 760})
+            # Step 1: the top of the page, with the first few researchers, at a narrower width so it reads in print.
+            page.set_viewport_size({'width': 1100, 'height': 1000})
+            page.screenshot(path=str(out / '01-seeds.png'), clip={'x': 0, 'y': 0, 'width': 1100, 'height': 700})
+            page.set_viewport_size({'width': 1440, 'height': 1000})
             page.locator(f'.select-seed-btn[data-seed-id="{seed["id"]}"]').click()
             page.wait_for_selector('.map-node')
             page.wait_for_timeout(1500)
