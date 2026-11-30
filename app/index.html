@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BridgeFinder · Find a research connection at UIUC</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/d3.v7.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="#researchers">BridgeFinder</a>
+      <p class="tagline">Find UIUC researchers outside your professor's circle, and see who could introduce you.</p>
+    </div>
+  </header>
+  <nav class="steps wrap" aria-label="Steps">
+    <ol>
+      <li><button class="step" data-screen="researchers" aria-current="step"><span class="step-number">1</span>Choose a professor</button></li>
+      <li><button class="step" data-screen="map" disabled><span class="step-number">2</span>See who they connect to</button></li>
+      <li><button class="step" data-screen="recommendations" disabled><span class="step-number">3</span>Reach out</button></li>
+    </ol>
+  </nav>
+  <main id="main" class="wrap" tabindex="-1">
+    <p id="loadState" class="notice" role="status">Loading…</p>
+    <button id="retryLoad" hidden>Try again</button>
+
+    <section id="screenSeeds" class="screen" aria-labelledby="chooseHeading" hidden>
+      <h1 id="chooseHeading">Start with a professor whose work you like</h1>
+      <p class="lede">Pick someone whose class or research caught your interest. BridgeFinder then suggests researchers in other groups at UIUC who work on related topics.</p>
+      <div class="search-row">
+        <div class="field grow"><label for="seedSearchInput">Search by name or topic</label><input id="seedSearchInput" type="search" autocomplete="off" placeholder="For example: genomics, sensors, Gupta"></div>
+        <div class="field"><label for="topicFilter">Area</label><select id="topicFilter"><option value="all">All areas</option></select></div>
+      </div>
+      <p id="seedCount" class="count" role="status"></p>
+      <ul id="seedList" class="people"></ul>
+      <p id="emptySearch" class="notice" hidden></p>
+      <p class="fine-print">BridgeFinder currently covers 50 UIUC researchers with many collaborators, based on papers from 2015 to 2019. If your professor is not listed, choose the closest match.</p>
+    </section>
+
+    <section id="screenMap" class="screen" aria-labelledby="mapHeading" hidden>
+      <button id="changeSeed" class="text-button" type="button">← Choose a different professor</button>
+      <h1 id="mapHeading"></h1>
+      <p id="mapLede" class="lede"></p>
+      <div class="overview">
+        <div class="overview-list">
+          <h2 class="section-label">Suggested researchers</h2>
+          <ol id="suggestionList" class="suggestions"></ol>
+        </div>
+        <figure class="map-panel">
+          <figcaption>
+            <span class="section-label">How they connect</span>
+            <span class="legend"><span class="key"><i class="swatch known"></i>Your professor</span><span class="key"><i class="swatch link"></i>Possible introducers</span><span class="key"><i class="swatch suggested"></i>Suggested</span></span>
+            <span class="legend"><span class="key"><i class="line solid"></i>Wrote a paper together</span><span class="key"><i class="line dashed"></i>Suggested connection</span></span>
+          </figcaption>
+          <div class="map-frame">
+            <svg id="topoMapSvg" role="img" aria-label="Map of co-authors linking your professor to the suggested researchers. The list beside it has the same people."></svg>
+            <div class="map-controls" aria-label="Map controls"><button id="zoomIn" class="secondary" aria-label="Zoom in">+</button><button id="zoomOut" class="secondary" aria-label="Zoom out">−</button><button id="resetZoom" class="secondary">Fit</button></div>
+          </div>
+          <p id="mapHint" class="fine-print">Click a suggested person on the map or in the list.</p>
+          <p id="mapUnavailable" class="notice" hidden>The map could not load. The list has the same people.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section id="screenRecs" class="screen" aria-labelledby="personHeading" hidden>
+      <button id="backToAll" class="text-button back-to-all" type="button"></button>
+      <article id="personCard" class="person"></article>
+      <div class="pager"><button id="prevPerson" class="secondary" type="button"></button><button id="nextPerson" class="secondary" type="button"></button></div>
+    </section>
+  </main>
+
+  <dialog id="introModal" aria-labelledby="draftHeading">
+    <h2 id="draftHeading">Draft</h2>
+    <p id="draftNote" class="fine-print"></p>
+    <label for="modalEmailText">Edit the text, then copy it into your email.</label>
+    <textarea id="modalEmailText" rows="14"></textarea>
+    <div class="dialog-actions"><button id="copyDraft" type="button">Copy text</button><button id="downloadDraft" class="secondary" type="button">Download</button><button id="closeDraft" class="secondary" type="button">Close</button></div>
+    <p id="copyStatus" role="status"></p>
+  </dialog>
+</body>
+</html>
