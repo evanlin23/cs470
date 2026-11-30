@@ -62,7 +62,7 @@ Here's the app. It walks you through three steps, and steps two and three stay l
 
 *[Type "Gupta" in the search box. Click Indranil Gupta.]*
 
-Step one. Say I took Distributed Systems with Indranil Gupta and liked it. I'll search for him and pick him. Notice the topics are short, like "Data storage". A tester said our old cards had "a lot of buzzwords", so we shortened them.
+Step one is a professor I already know. Say I took Distributed Systems with Indranil Gupta. I'll search for him and pick him. Notice the topics are short, like "Data storage". A tester said our old cards had "a lot of buzzwords", so we shortened them.
 
 *[The map screen opens. Pause for a second so viewers can see the whole map.]*
 
@@ -72,7 +72,7 @@ This is brokerage on the screen. Every orange person is in a different community
 
 *[Hover over Marc Snir in the list. His route lights up.]*
 
-When I hover over Marc Snir, his route lights up, from Gupta through Kenton McHenry and William Gropp. Our first testers saw the whole campus graph and said it was unreadable, so now the map only shows the people on these routes.
+Gupta is the professor I know, and Marc Snir is someone I'd never have found on my own. When I hover over Snir, his route lights up, from Gupta through Kenton McHenry and William Gropp. Our first testers saw the whole campus graph and said it was unreadable, so now the map only shows the people on these routes.
 
 *[Click Marc Snir.]*
 

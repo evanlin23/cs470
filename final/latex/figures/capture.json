@@ -30,14 +30,14 @@
     "height": 640
   },
   "screenshot_sha256": {
-    "01-seeds.png": "8f9178bd3c21fb7c8c80d2262b8b4211bad3b798bbc3eeb8f38e1d66c6d03776",
+    "01-seeds.png": "bba863770ae2da4fa0b3f0710fff42144b8cec522f89d968cddcca5ab2cc6153",
     "02-map.png": "b9141671c4992dc1f02fbdf945e33150cd6ccc18e6c5f705f809778d75e000f3",
     "03-recommendation.png": "94bed3a56a358c29902fa35ef72e71c45c215020b2c06880ffa79767c7c127cc"
   },
   "source_sha256": {
     "data.json": "45a3c8b3dcd5d57ad923c984b9125ff6fe38e900f70ec7620d9625867334f63f",
     "app.js": "5055f618abf0cf89fe925c4bd8e6e53ecd189779762fd1137f51a1aedba1ac6b",
-    "index.html": "5e5edfe77bd677cbe41099cb1c3a8481fac26494189d3c5616ca81f437820bbb",
+    "index.html": "69b0764af2664bf88aebb3865d9c8a27710785de3c31385a95aab7eba91ebd13",
     "styles.css": "ea56989b438eb4873dc362e1774179146cc7aea9b18a97ad69833758218da0a0"
   }
 }
